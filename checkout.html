@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | CAMPORA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <link href="assets/style.css?v=16" rel="stylesheet">
+</head>
+<body class="hal-checkout">
+<div id="transisi"><h2>Checkout</h2><p>Sebentar, kita menuju basecamp...</p></div>
+<nav class="menu">
+  <a class="logo" href="index.html" data-judul="Beranda">⛰ CAMPORA</a>
+  <div class="tautan">
+      <a href="sewa.html" class="">Alat Sewa</a>
+      <a href="checkout.html" class="aktif">Checkout</a>
+    </div>
+  <button class="troli" data-bs-toggle="offcanvas" data-bs-target="#keranjang" aria-label="Buka keranjang">🛒<i id="jumlahTroli">0</i></button>
+</nav>
+<main class="container py-5">
+  <h1 class="judul">Checkout</h1>
+  <div class="row g-4">
+    <form id="formSewa" class="col-lg-6" novalidate><div class="ringkas">
+      <h2>Data penyewa</h2>
+      <label>Nama<input class="form-control" name="nama" placeholder="Contoh: Budi Santoso" required></label>
+      <label>Nomor WhatsApp<input class="form-control" name="wa" type="tel" pattern="[0-9]{9,15}" placeholder="Contoh: 081234567890" required></label>
+      <label>Tanggal pinjam<input class="form-control" id="ambil" name="ambil" type="date" required></label>
+      <label>Durasi peminjaman<select class="form-select" id="durasi">
+        <option value='1'>1 hari</option><option value='2'>2 hari</option><option value='3'>3 hari</option><option value='4'>4 hari</option><option value='5'>5 hari</option><option value='6'>6 hari</option><option value='7'>7 hari</option>      </select></label>
+      <p class="info-kembali">Dikembalikan: <b id="teksKembali">pilih tanggal pinjam dulu</b></p>
+      <input type="hidden" id="kembali" name="kembali">
+      <label>Metode pembayaran<select class="form-select" name="metode" required>
+        <option value="">Pilih metode</option><option>QRIS</option><option>Transfer bank</option>
+      </select></label>
+      <label>Alamat<textarea class="form-control" name="alamat" rows="3" placeholder="Contoh: Jl. Kaliurang Km 14, Sleman" required></textarea></label>
+      <button class="tombol w-100" id="kirim">Kirim pesanan</button>
+      <p id="status" class="mt-3 mb-0" role="alert"></p>
+    </div></form>
+    <aside class="col-lg-6">
+      <div class="ringkas">
+        <h2>Pesananmu</h2>
+        <div class="daftar-keranjang"></div>
+        <p class="mt-3">Lama sewa: <span id="hari">1</span> hari</p>
+        <p class="fs-4">Total: <b id="total">Rp0</b></p>
+      </div>
+    </aside>
+  </div>
+</main>
+<div id="proses" hidden>
+  <div class="unggun"><i class="lidah"></i><i class="lidah"></i><i class="lidah"></i><i class="air">💧💦💧</i><i class="asap">☁️</i><span class="kayu"></span><span class="kayu"></span></div>
+  <h2></h2>
+</div>
+<div id="transaksi" hidden>
+  <div class="dua"><span class="orang">🧍‍♂️</span><span class="uang">💵</span><span class="orang">🧍‍♀️</span></div>
+  <div class="jempol">👍</div>
+  <h2></h2><p></p>
+</div>
+<div id="bayar" hidden><div class="lembar">
+  <div class="row g-4">
+    <div class="col-md-6" id="caraBayar"></div>
+    <div class="col-md-6"><div class="rinci"><h3>Detail pesanan</h3><div id="rinciPesanan"></div></div></div>
+  </div>
+</div></div>
+<footer><div class="container row g-3 mx-auto">
+  <div class="col-md-5"><h3>Tentang Kami</h3><p>CAMPORA menyewakan perlengkapan camping harian untuk mahasiswa dan pendaki pemula.</p></div>
+  <div class="col-md-4"><h3>Alamat</h3><p>Laboratorium Terpadu FMIPA UII<br>Jl. Kaliurang Km 14,5, Sleman, Yogyakarta</p></div>
+  <div class="col-md-3"><h3>WhatsApp</h3><p><a href="https://wa.me/6281345908377">0813-4590-8377</a></p></div>
+</div></footer>
+<div class="modal fade" id="tas" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content panggung">
+  <button class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal" aria-label="Tutup"></button>
+  <h2 class="judul-merek" id="tMerek"></h2>
+  <div class="row align-items-center">
+    <div class="col-lg-4"><h2 id="tNama"></h2><p id="tDetail"></p><button class="tombol tambah" id="tTambah">Masukkan keranjang</button></div>
+    <div class="col-lg-5 pajang">
+      <button type="button" class="panah" data-arah="-1" aria-label="Merek sebelumnya"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <img id="tFoto" alt="">
+      <button type="button" class="panah" data-arah="1" aria-label="Merek berikutnya"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="col-lg-3 text-lg-end"><h3 id="tHarga"></h3><p>per hari<br>Sisa stok: <b id="tStok"></b></p></div>
+  </div>
+</div></div></div>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="keranjang">
+  <div class="offcanvas-header"><h2>Keranjang</h2><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button></div>
+  <div class="offcanvas-body">
+    <div class="daftar-keranjang"></div>
+    <p class="mt-3">Total per hari: <b class="total-harian">Rp0</b></p>
+    <a class="tombol w-100" href="checkout.html">Lanjut checkout</a>
+  </div>
+</div>
+<div class="modal fade" id="info" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content p-4">
+    <button class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Tutup"></button>
+    <div class="row g-4">
+      <div class="col-md-6"><div class="foto"><span id="iIkon"></span><img id="iFoto" alt=""></div></div>
+      <div class="col-md-6">
+        <small id="iKat"></small><h2 id="iNama"></h2>
+        <h3>Deskripsi produk</h3><p id="iDetail"></p>
+        <p><b id="iHarga"></b> / hari<br>Sisa stok: <span id="iStok"></span> · <span id="iLaku"></span>x disewa</p>
+        <button class="tombol tambah" id="iTambah" data-bs-dismiss="modal">Masukkan keranjang</button>
+      </div>
+    </div>
+  </div></div>
+</div>
+<script>const ALAT = {"tenda":{"nama":"Tenda Dome 4 Orang Eiger","ikon":"\u26fa","harga":45000,"stok":5,"kat":"Tenda","detail":"Dua lapis, tahan hujan, rangka fiber, dipasang sekitar 10 menit.","best":true,"grup":"tenda","foto":"assets\/img\/tenda.jpeg","potong":"assets\/img\/potong\/tenda.webp"},"tas40_eiger":{"nama":"Carrier 40L Eiger","ikon":"\ud83c\udf92","harga":22000,"stok":3,"kat":"Tas","detail":"Untuk pendakian satu hari. Gaya klasik pendaki, banyak kantong samping.","best":false,"grup":"tas40","foto":"assets\/img\/tas40_eiger.jpeg","potong":"assets\/img\/potong\/tas40_eiger.webp"},"tas40_consina":{"nama":"Carrier 40L Consina","ikon":"\ud83c\udf92","harga":19000,"stok":3,"kat":"Tas","detail":"Untuk pendakian satu hari. Pilihan hemat dengan warna cerah yang mudah terlihat.","best":false,"grup":"tas40","foto":"assets\/img\/tas40_consina.jpeg","potong":"assets\/img\/potong\/tas40_consina.webp"},"tas40_deuter":{"nama":"Carrier 40L Deuter","ikon":"\ud83c\udf92","harga":30000,"stok":3,"kat":"Tas","detail":"Untuk pendakian satu hari. Sandaran punggung berongga, nyaman untuk jalan jauh.","best":false,"grup":"tas40","foto":"assets\/img\/tas40_deuter.jpeg","potong":"assets\/img\/potong\/tas40_deuter.webp"},"tas50_eiger":{"nama":"Carrier 50L Eiger","ikon":"\ud83c\udf92","harga":27000,"stok":3,"kat":"Tas","detail":"Untuk trip 2 hari 1 malam. Gaya klasik pendaki, banyak kantong samping.","best":false,"grup":"tas50","foto":"assets\/img\/tas50_eiger.jpeg","potong":"assets\/img\/potong\/tas50_eiger.webp"},"tas50_consina":{"nama":"Carrier 50L Consina","ikon":"\ud83c\udf92","harga":24000,"stok":3,"kat":"Tas","detail":"Untuk trip 2 hari 1 malam. Pilihan hemat dengan warna cerah yang mudah terlihat.","best":false,"grup":"tas50","foto":"assets\/img\/tas50_consina.jpeg","potong":"assets\/img\/potong\/tas50_consina.webp"},"tas50_deuter":{"nama":"Carrier 50L Deuter","ikon":"\ud83c\udf92","harga":35000,"stok":3,"kat":"Tas","detail":"Untuk trip 2 hari 1 malam. Sandaran punggung berongga, nyaman untuk jalan jauh.","best":false,"grup":"tas50","foto":"assets\/img\/tas50_deuter.jpeg","potong":"assets\/img\/potong\/tas50_deuter.webp"},"tas60_eiger":{"nama":"Carrier 60L Eiger","ikon":"\ud83c\udf92","harga":32000,"stok":3,"kat":"Tas","detail":"Untuk trip 2-3 hari. Gaya klasik pendaki, banyak kantong samping.","best":true,"grup":"tas60","foto":"assets\/img\/tas60_eiger.jpeg","potong":"assets\/img\/potong\/tas60_eiger.webp"},"tas60_consina":{"nama":"Carrier 60L Consina","ikon":"\ud83c\udf92","harga":29000,"stok":3,"kat":"Tas","detail":"Untuk trip 2-3 hari. Pilihan hemat dengan warna cerah yang mudah terlihat.","best":false,"grup":"tas60","foto":"assets\/img\/tas60_consina.jpeg","potong":"assets\/img\/potong\/tas60_consina.webp"},"tas60_deuter":{"nama":"Carrier 60L Deuter","ikon":"\ud83c\udf92","harga":40000,"stok":3,"kat":"Tas","detail":"Untuk trip 2-3 hari. Sandaran punggung berongga, nyaman untuk jalan jauh.","best":false,"grup":"tas60","foto":"assets\/img\/tas60_deuter.jpeg","potong":"assets\/img\/potong\/tas60_deuter.webp"},"tenda2":{"nama":"Tenda 2 Orang Eiger","ikon":"\u26fa","harga":30000,"stok":6,"kat":"Tenda","detail":"Ringkas, cocok untuk berdua.","best":false,"grup":"tenda2","foto":"assets\/img\/tenda2.jpeg","potong":"assets\/img\/potong\/tenda2.webp"},"kursi":{"nama":"Kursi Lipat Eiger","ikon":"\ud83e\ude91","harga":10000,"stok":10,"kat":"Santai","detail":"Ringan dan mudah dilipat.","best":false,"grup":"kursi","foto":"assets\/img\/kursi.jpeg","potong":"assets\/img\/potong\/kursi.webp"},"meja":{"nama":"Meja Lipat","ikon":"\ud83e\udeb5","harga":12000,"stok":6,"kat":"Santai","detail":"Untuk masak dan makan di depan tenda.","best":false,"grup":"","foto":"assets\/img\/meja.jpeg","potong":"assets\/img\/potong\/meja.webp"},"hammock":{"nama":"Hammock Eiger","ikon":"\ud83c\udf34","harga":8000,"stok":8,"kat":"Santai","detail":"Ayunan santai, sudah termasuk tali.","best":false,"grup":"hammock","foto":"assets\/img\/hammock.jpeg","potong":"assets\/img\/potong\/hammock.webp"},"pole":{"nama":"Trekking Pole","ikon":"\ud83e\udd62","harga":7000,"stok":12,"kat":"Jalan","detail":"Membantu menjaga keseimbangan di tanjakan.","best":false,"grup":"","foto":"assets\/img\/pole.jpeg","potong":"assets\/img\/potong\/pole.webp"},"sb":{"nama":"Sleeping Bag Eiger","ikon":"\ud83d\udecc","harga":12000,"stok":15,"kat":"Tidur","detail":"Lapisan polar, nyaman untuk udara gunung, dicuci setiap selesai sewa.","best":true,"grup":"sb","foto":"assets\/img\/sb.jpeg","potong":"assets\/img\/potong\/sb.webp"},"matras":{"nama":"Matras Gulung Eiger","ikon":"\ud83e\uddd8","harga":5000,"stok":20,"kat":"Tidur","detail":"Ringan, menahan dingin dari tanah.","best":false,"grup":"matras","foto":"assets\/img\/matras.jpeg","potong":"assets\/img\/potong\/matras.webp"},"kompor":{"nama":"Kompor Portabel","ikon":"\ud83d\udd25","harga":15000,"stok":7,"kat":"Masak","detail":"Ringkas dan stabil. Gas dibeli terpisah.","best":false,"grup":"","foto":"assets\/img\/kompor.jpeg","potong":"assets\/img\/potong\/kompor.webp"},"nesting":{"nama":"Nesting Set","ikon":"\ud83c\udf73","harga":10000,"stok":9,"kat":"Masak","detail":"Panci susun aluminium untuk 2-3 orang.","best":false,"grup":"","foto":"assets\/img\/nesting.jpeg","potong":"assets\/img\/potong\/nesting.webp"},"lampu":{"nama":"Lampu Tenda","ikon":"\ud83c\udfee","harga":8000,"stok":10,"kat":"Penerangan","detail":"LED terang, sudah termasuk baterai.","best":true,"grup":"","foto":"assets\/img\/lampu.jpeg","potong":"assets\/img\/potong\/lampu.webp"},"headlamp":{"nama":"Headlamp","ikon":"\ud83d\udd26","harga":7000,"stok":12,"kat":"Penerangan","detail":"Tangan bebas saat jalan malam, baterai disertakan.","best":false,"grup":"","foto":"assets\/img\/headlamp.jpeg","potong":"assets\/img\/potong\/headlamp.webp"},"tenda6":{"nama":"Tenda 6 Orang Eiger","ikon":"\u26fa","harga":65000,"stok":3,"kat":"Tenda","detail":"Lega untuk rombongan, ada ruang simpan barang.","best":false,"grup":"tenda6","foto":"assets\/img\/tenda6.jpeg","potong":"assets\/img\/potong\/tenda6.webp"},"flysheet":{"nama":"Flysheet 3x4 m","ikon":"\u26f1\ufe0f","harga":10000,"stok":8,"kat":"Tenda","detail":"Atap tambahan untuk teduh dan tahan hujan, termasuk tali.","best":false,"grup":"","foto":"assets\/img\/flysheet.jpeg","potong":"assets\/img\/potong\/flysheet.webp"},"bantal":{"nama":"Bantal Tiup Eiger","ikon":"\ud83d\udca4","harga":4000,"stok":15,"kat":"Tidur","detail":"Empuk dan ringkas, tinggal ditiup.","best":false,"grup":"bantal","foto":"assets\/img\/bantal.jpeg","potong":"assets\/img\/potong\/bantal.webp"},"matras_angin":{"nama":"Matras Angin Eiger","ikon":"\ud83d\udecf\ufe0f","harga":15000,"stok":8,"kat":"Tidur","detail":"Lebih empuk dari matras gulung, sudah dengan kantong simpan.","best":false,"grup":"matras_angin","foto":"assets\/img\/matras_angin.jpeg","potong":"assets\/img\/potong\/matras_angin.webp"},"tikar":{"nama":"Tikar Piknik","ikon":"\ud83e\uddfa","harga":6000,"stok":10,"kat":"Santai","detail":"Alas duduk lipat, bagian bawah tahan air.","best":false,"grup":"","foto":"assets\/img\/tikar.jpeg","potong":"assets\/img\/potong\/tikar.webp"},"jas_hujan":{"nama":"Jas Hujan Ponco","ikon":"\ud83e\udde5","harga":6000,"stok":15,"kat":"Jalan","detail":"Menutup badan sekaligus ransel saat hujan.","best":false,"grup":"","foto":"assets\/img\/jas_hujan.jpeg","potong":"assets\/img\/potong\/jas_hujan.webp"},"kompas":{"nama":"Kompas","ikon":"\ud83e\udded","harga":4000,"stok":10,"kat":"Jalan","detail":"Alat bantu arah untuk jalur pendakian.","best":false,"grup":"","foto":"assets\/img\/kompas.jpeg","potong":"assets\/img\/potong\/kompas.webp"},"panggangan":{"nama":"Panggangan BBQ","ikon":"\ud83c\udf62","harga":18000,"stok":5,"kat":"Masak","detail":"Untuk bakar-bakar di camp. Arang dibeli terpisah.","best":false,"grup":"","foto":"assets\/img\/panggangan.jpeg","potong":"assets\/img\/potong\/panggangan.webp"},"jerigen":{"nama":"Jerigen Air Lipat 10L","ikon":"\ud83d\udca7","harga":5000,"stok":10,"kat":"Masak","detail":"Bisa dilipat saat kosong, cocok untuk stok air.","best":false,"grup":"","foto":"assets\/img\/jerigen.jpeg","potong":"assets\/img\/potong\/jerigen.webp"},"senter":{"nama":"Senter LED","ikon":"\ud83d\udd26","harga":6000,"stok":12,"kat":"Penerangan","detail":"Sorot jauh, baterai disertakan.","best":false,"grup":"","foto":"assets\/img\/senter.jpeg","potong":"assets\/img\/potong\/senter.webp"},"lampu_emergency":{"nama":"Lampu Emergency","ikon":"\ud83d\udca1","harga":9000,"stok":10,"kat":"Penerangan","detail":"Lampu cadangan isi ulang, bisa digantung di tenda.","best":false,"grup":"","foto":"assets\/img\/lampu_emergency.jpeg","potong":"assets\/img\/potong\/lampu_emergency.webp"},"tenda_consina":{"nama":"Tenda Dome 4 Orang Consina","ikon":"\u26fa","harga":43000,"stok":4,"kat":"Tenda","detail":"Dua lapis, tahan hujan, rangka fiber, dipasang sekitar 10 menit.","best":false,"grup":"tenda","foto":"assets\/img\/tenda_consina.jpeg","potong":"assets\/img\/potong\/tenda_consina.webp"},"tenda_arei":{"nama":"Tenda Dome 4 Orang Arei","ikon":"\u26fa","harga":49000,"stok":4,"kat":"Tenda","detail":"Dua lapis, tahan hujan, rangka fiber, dipasang sekitar 10 menit.","best":false,"grup":"tenda","foto":"assets\/img\/tenda_arei.jpeg","potong":"assets\/img\/potong\/tenda_arei.webp"},"sb_consina":{"nama":"Sleeping Bag Consina","ikon":"\ud83d\udecc","harga":10000,"stok":4,"kat":"Tidur","detail":"Lapisan polar, nyaman untuk udara gunung, dicuci setiap selesai sewa.","best":false,"grup":"sb","foto":"assets\/img\/sb_consina.jpeg","potong":"assets\/img\/potong\/sb_consina.webp"},"sb_arei":{"nama":"Sleeping Bag Arei","ikon":"\ud83d\udecc","harga":16000,"stok":4,"kat":"Tidur","detail":"Lapisan polar, nyaman untuk udara gunung, dicuci setiap selesai sewa.","best":false,"grup":"sb","foto":"assets\/img\/sb_arei.jpeg","potong":"assets\/img\/potong\/sb_arei.webp"},"tenda2_consina":{"nama":"Tenda 2 Orang Consina","ikon":"\u26fa","harga":28000,"stok":4,"kat":"Tenda","detail":"Ringkas, cocok untuk berdua.","best":false,"grup":"tenda2","foto":"assets\/img\/tenda2_consina.jpeg","potong":"assets\/img\/potong\/tenda2_consina.webp"},"tenda2_arei":{"nama":"Tenda 2 Orang Arei","ikon":"\u26fa","harga":34000,"stok":4,"kat":"Tenda","detail":"Ringkas, cocok untuk berdua.","best":false,"grup":"tenda2","foto":"assets\/img\/tenda2_arei.jpeg","potong":"assets\/img\/potong\/tenda2_arei.webp"},"tenda6_consina":{"nama":"Tenda 6 Orang Consina","ikon":"\u26fa","harga":63000,"stok":4,"kat":"Tenda","detail":"Lega untuk rombongan, ada ruang simpan barang.","best":false,"grup":"tenda6","foto":"assets\/img\/tenda6_consina.jpeg","potong":"assets\/img\/potong\/tenda6_consina.webp"},"tenda6_arei":{"nama":"Tenda 6 Orang Arei","ikon":"\u26fa","harga":69000,"stok":4,"kat":"Tenda","detail":"Lega untuk rombongan, ada ruang simpan barang.","best":false,"grup":"tenda6","foto":"assets\/img\/tenda6_arei.jpeg","potong":"assets\/img\/potong\/tenda6_arei.webp"},"matras_consina":{"nama":"Matras Gulung Consina","ikon":"\ud83e\uddd8","harga":4000,"stok":4,"kat":"Tidur","detail":"Ringan, menahan dingin dari tanah.","best":false,"grup":"matras","foto":"assets\/img\/matras_consina.jpeg","potong":"assets\/img\/potong\/matras_consina.webp"},"matras_arei":{"nama":"Matras Gulung Arei","ikon":"\ud83e\uddd8","harga":7000,"stok":4,"kat":"Tidur","detail":"Ringan, menahan dingin dari tanah.","best":false,"grup":"matras","foto":"assets\/img\/matras_arei.jpeg","potong":"assets\/img\/potong\/matras_arei.webp"},"matras_angin_consina":{"nama":"Matras Angin Consina","ikon":"\ud83d\udecf\ufe0f","harga":13000,"stok":4,"kat":"Tidur","detail":"Lebih empuk dari matras gulung, sudah dengan kantong simpan.","best":false,"grup":"matras_angin","foto":"assets\/img\/matras_angin_consina.jpeg","potong":"assets\/img\/potong\/matras_angin_consina.webp"},"matras_angin_arei":{"nama":"Matras Angin Arei","ikon":"\ud83d\udecf\ufe0f","harga":19000,"stok":4,"kat":"Tidur","detail":"Lebih empuk dari matras gulung, sudah dengan kantong simpan.","best":false,"grup":"matras_angin","foto":"assets\/img\/matras_angin_arei.jpeg","potong":"assets\/img\/potong\/matras_angin_arei.webp"},"kursi_consina":{"nama":"Kursi Lipat Consina","ikon":"\ud83e\ude91","harga":8000,"stok":4,"kat":"Santai","detail":"Ringan dan mudah dilipat.","best":false,"grup":"kursi","foto":"assets\/img\/kursi_consina.jpeg","potong":"assets\/img\/potong\/kursi_consina.webp"},"kursi_arei":{"nama":"Kursi Lipat Arei","ikon":"\ud83e\ude91","harga":14000,"stok":4,"kat":"Santai","detail":"Ringan dan mudah dilipat.","best":false,"grup":"kursi","foto":"assets\/img\/kursi_arei.jpeg","potong":"assets\/img\/potong\/kursi_arei.webp"},"bantal_consina":{"nama":"Bantal Tiup Consina","ikon":"\ud83d\udca4","harga":3000,"stok":4,"kat":"Tidur","detail":"Empuk dan ringkas, tinggal ditiup.","best":false,"grup":"bantal","foto":"assets\/img\/bantal_consina.jpeg","potong":"assets\/img\/potong\/bantal_consina.webp"},"bantal_arei":{"nama":"Bantal Tiup Arei","ikon":"\ud83d\udca4","harga":6000,"stok":4,"kat":"Tidur","detail":"Empuk dan ringkas, tinggal ditiup.","best":false,"grup":"bantal","foto":"assets\/img\/bantal_arei.jpeg","potong":"assets\/img\/potong\/bantal_arei.webp"},"hammock_consina":{"nama":"Hammock Consina","ikon":"\ud83c\udf34","harga":7000,"stok":4,"kat":"Santai","detail":"Ayunan santai, sudah termasuk tali.","best":false,"grup":"hammock","foto":"assets\/img\/hammock_consina.jpeg","potong":"assets\/img\/potong\/hammock_consina.webp"},"hammock_arei":{"nama":"Hammock Arei","ikon":"\ud83c\udf34","harga":10000,"stok":4,"kat":"Santai","detail":"Ayunan santai, sudah termasuk tali.","best":false,"grup":"hammock","foto":"assets\/img\/hammock_arei.jpeg","potong":"assets\/img\/potong\/hammock_arei.webp"}};</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/app.js?v=17"></script>
+</body>
+</html>
